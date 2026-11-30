@@ -1,0 +1,13 @@
+# OS files
+.DS_Store
+Thumbs.db
+# Editors
+.vscode/
+.idea/
+# Secrets and local config (never commit these)
+.env
+*.key
+*.pem
+# Dependencies and builds
+node_modules/
+dist/
