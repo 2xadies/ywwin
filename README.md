@@ -1,34 +1,43 @@
-# YWWIN Quest + points server
+# YWWIN Quest
 
-## What this is
-- `public/index.html` is the game. By default it keeps YWWIN in the player's browser (demo).
-- `server.js` is a points server with no dependencies. It keeps balances, limits daily earning, records spending and prizes, and serves the leaderboard. It also serves the game, so one deployment runs everything.
+A top-down fantasy RPG demo you can play in the browser on PC and mobile.
 
-## Run it on your computer
-1. Install Node.js 16 or newer.
-2. In this folder run: `ADMIN_KEY=choose-a-secret node server.js` (on Windows PowerShell: `$env:ADMIN_KEY="choose-a-secret"; node server.js`)
-3. Open http://localhost:8787/?api=http://localhost:8787
+## Play
 
-## Put it online
-Any host that runs Node works (Render, Railway, Fly.io, a VPS). Set `ADMIN_KEY` and keep the `ywwin-db.json` file on a persistent disk.
-Players then open `https://your-host/?api=https://your-host`.
-To make that the default, set `apiBase` and `mode:"api"` in `PTS_CFG` near the top of the game's script.
+Open `index.html` in any modern browser, or host it as a static site (GitHub Pages, Netlify, Cloudflare Pages).
 
-## API (what the game calls)
-| Call | Purpose |
-|---|---|
-| POST /api/login `{name, token?}` | Create or log in a player. Returns a token. |
-| GET /api/me | Balance, lifetime points, points earned today |
-| POST /api/earn `{amount, reason:"play"|"bonus"}` | Add points. Limits: 120 "play" and 150 "bonus" per day, 70 per request |
-| POST /api/spend `{amount, reason}` | Spend points. Fails if the balance is too low |
-| POST /api/redeem `{item, cost}` | Spend points on a prize and get a code. The order is stored |
-| GET /api/leaderboard | Top 20 by lifetime points |
-| GET /admin/orders?key=ADMIN_KEY | List of prize orders for your team to fulfil |
+## Controls
 
-## Connecting your company's existing points system
-Keep the game as is and make the existing system answer the same endpoints, or ask your developers to add a thin proxy that does. The game only uses `PTS` in `index.html`, so a different backend means changing that one block.
+| Action | PC | Mobile |
+|---|---|---|
+| Move | WASD / arrow keys | On-screen joystick |
+| Attack | Space | Red attack button |
+| Special move | Q | Green special button |
+| Sprint | Shift | Blue sprint button |
+| Shop (near Bolt) | E | Shop button |
 
-## Known limits (read before going live)
-- Login is by player name plus a token saved in the browser. It is not real account security. For real accounts, use your company's sign-in and send its token in the Authorization header.
-- The game still calculates rewards in the browser. The server caps them, but a determined cheater could claim the daily maximum without playing. Fully secure rewards need the server to run the fights.
-- Prizes (vouchers, tickets) are only records. Your team has to fulfil them and decide the legal rules for any real-world reward.
+## Features
+
+- Three heroes: Royal Knight, Shadow Archer, Arcane Mage
+- Open world with a village, forest, castle and Bolt's Market
+- Enemies: Pip the Slime and the boss Ember the Dragon
+- Health and stamina, levels, daily-capped in-game YWWIN points
+- Dashboard of players online (only when hosted where the Claude runtime is available)
+
+## Notes
+
+- Progress is stored in the player's browser (`localStorage`). There are no real accounts or server yet.
+- YWWIN is an in-game currency in this demo. It is not an investment and no returns are promised.
+- Art is hand-coded vector graphics in `assets/` (SVG).
+
+## Project layout
+
+```
+index.html        the whole game (single file)
+assets/skins/     hero skins (SVG)
+assets/props/     magic orb (SVG)
+```
+
+## License
+
+TODO: choose a license before publishing.
